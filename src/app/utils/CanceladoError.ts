@@ -1,0 +1,1 @@
+export default class CanceladoError extends Error {}

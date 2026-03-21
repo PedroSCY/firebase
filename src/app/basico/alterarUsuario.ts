@@ -26,14 +26,16 @@ export default async function alterarUsuario() {
         TerminalUtil.mensagem("Altere os dados abaixo:")
         const nome = await TerminalUtil.campoRequerido("Nome", usuarioAtual.nome)
         const email = await TerminalUtil.campoRequerido("Email", usuarioAtual.email)
+        const tagsBrutas = await TerminalUtil.campoRequerido("Tags [,]", usuarioAtual.tags.join(","), true)
+        const tags = tagsBrutas.split(",")
 
-        const usuario = usuarioAtual.clone({nome, email})
+        const usuario = usuarioAtual.clone({nome, email, tags})
         await colecao.salvar(usuario)
 
         if(usuario.email !== usuarioAtual.email){
             await colecao.excluir(usuarioAtual)
         }
-
+ 
         TerminalUtil.sucesso("Usuário foi atualizado com sucesso!")
         await TerminalUtil.esperarEnter()
 
@@ -45,3 +47,4 @@ export default async function alterarUsuario() {
             }
         }
 }
+

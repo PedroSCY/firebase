@@ -11,6 +11,7 @@ export default class TerminalUtil {
     static async campoRequerido(
         texto: string,
         valorPadrao: string = "",
+        opcional: boolean = false
     ): Promise<string> {
         terminal.yellow(`\n${texto}: `);
 
@@ -23,16 +24,32 @@ export default class TerminalUtil {
             throw new CanceladoError();
         }
 
-        if (valor.trim()) return valor;
+        if (valor.trim() || opcional) return valor;
 
         this.falha("\nO campo não pode ser vazio\n");
         return TerminalUtil.campoRequerido(texto);
     }
 
+    static async opcoes(
+        texto: string,
+        opcoes: string[],
+        type: "col" | "line" | "row" = "col",
+    ): Promise<[number, string]> {
+        const menus = {
+            col: (op: string[]) => terminal.singleColumnMenu(op),
+            line:(op: string[]) => terminal.singleLineMenu(op),
+            row: (op: string[]) => terminal.singleRowMenu(op),
+        };
+        terminal.yellow(`\n${texto}`);
+        const resposta = await (menus[type] ?? menus.col)(opcoes).promise
+        return [resposta.selectedIndex, resposta.selectedText];
+    }
+
     static async confirmacao(texto: string): Promise<boolean> {
-        TerminalUtil.advertencia(texto)
-        const resposta = await terminal.singleLineMenu(["1. Sim", "2. Não"]).promise
-        return resposta.selectedIndex === 0
+        TerminalUtil.advertencia(texto);
+        const resposta = await terminal.singleLineMenu(["1. Sim", "2. Não"])
+            .promise;
+        return resposta.selectedIndex === 0;
     }
 
     static async esperarEnter(): Promise<void> {

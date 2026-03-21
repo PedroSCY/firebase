@@ -12,4 +12,8 @@ export default function exibirUsuario(usuario: Usuario | null) {
   TerminalUtil.info(usuario.nome, false);
   TerminalUtil.mensagem("Email: ");
   TerminalUtil.info(usuario.email, false);
+  TerminalUtil.mensagem("Data de Cadastro: ");
+  TerminalUtil.info(usuario.criadoEm.toLocaleDateString("pt-br"), false);
+  TerminalUtil.mensagem("Tags: ");
+  TerminalUtil.info(usuario.tags.map((tag) => `[${tag}]`).join(" "), false);
 }

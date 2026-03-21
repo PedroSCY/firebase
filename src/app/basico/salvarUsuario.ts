@@ -8,10 +8,12 @@ export async function salvarUsuario() {
     try {
         TerminalUtil.titulo("Salvar Usuario")
         
-        const nome = await TerminalUtil.campoRequerido("Nome")
+        const nome = (await TerminalUtil.campoRequerido("Nome"))
         const email = await TerminalUtil.campoRequerido("Email")
+        const tagsBrutas = await TerminalUtil.campoRequerido("Tags [,]","", true)
+        const tags = tagsBrutas.split(",")
 
-        const usuario = new Usuario({nome: nome, email: email})
+        const usuario = new Usuario({nome: nome, email: email, tags: tags})
         await new ColecaoUsuarios().salvar(usuario)
         TerminalUtil.sucesso("Usuário foi salvo com sucesso!")
         
